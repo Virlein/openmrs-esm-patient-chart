@@ -37,8 +37,8 @@ const AttachmentsGridOverview: React.FC<AttachmentsGridOverviewProps> = ({
         };
 
         const { id, dateTime, bytesMimeType, bytesContentFamily } = attachment;
-        const item = { id, dateTime, bytesMimeType, bytesContentFamily };
-
+        const isOrthancLink = !!attachment.description && /^https?:\/\//.test((attachment.description || '').trim());
+        const item = { id, dateTime, bytesMimeType, bytesContentFamily: isOrthancLink ? 'OTHER' : bytesContentFamily };
         return (
           <div key={i}>
             <AttachmentThumbnail imageProps={imageProps} item={item} />

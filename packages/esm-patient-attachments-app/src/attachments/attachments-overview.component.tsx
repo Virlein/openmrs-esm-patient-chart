@@ -84,7 +84,9 @@ const AttachmentsOverview: React.FC<AttachmentsOverviewProps> = ({ patientUuid }
 
   const openAttachment = useCallback(
     (attachment: Attachment) => {
-      if (attachment.bytesContentFamily === 'IMAGE' || attachment.bytesContentFamily === 'PDF') {
+      if (attachment.description && /^https?:\/\//.test(attachment.description.trim())) {
+        window.open(attachment.description.trim(), '_blank', 'noopener,noreferrer');
+      } else if (attachment.bytesContentFamily === 'IMAGE' || attachment.bytesContentFamily === 'PDF') {
         setAttachmentToPreview(attachment);
       } else {
         const anchor = document.createElement('a');

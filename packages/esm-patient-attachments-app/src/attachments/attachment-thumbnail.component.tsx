@@ -48,7 +48,7 @@ function PdfThumbnail(props: ImageProps) {
 function OtherThumbnail(props: ImageProps) {
   return (
     <div className={styles.pdfThumbnail} onClick={props.onClick} role="button" tabIndex={0}>
-      <DocumentUnknown size={24} />
+      <span style={{ fontSize: '2rem', color: 'white' }}>DICOM</span>
     </div>
   );
 }
